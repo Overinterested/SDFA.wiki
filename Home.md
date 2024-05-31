@@ -1,5 +1,5 @@
 # SDFA Project Wiki
-> **WARN(2024,5,31)**：There are only a few descriptions in this wiki right now, which will be added in the future
+> **WARN(2024/5/31)**：There are only a few descriptions in this wiki right now, which will be added in the future
 ## Overview
 - [Introduction](#introduction)
 - [Key Concepts](#key-concepts)
