@@ -243,9 +243,9 @@ SVFilterManager svFilterManager = new SVFilterManager() {
 SVFilterManager newOne = svFilterManager.copy();
 ```
 
-## 2. SDFA Toolkit
+### 2. SDFA Toolkit
 
-### 2.1 SDF GUI
+#### 2.1 SDF GUI
 
 - To facilitate viewing SDF files, SDFA has designed a graphical interface that fully utilizes the block and column features of SDF files, with the following characteristics:
   - **Local scanning**: Only scans the content being viewed, utilizing the block and column features.
@@ -264,7 +264,7 @@ SVFilterManager newOne = svFilterManager.copy();
 > -f ./HG002_HiFi_aligned_GRCh38_winnowmap.sniffles.vcf.sdf
 > ```
 
-### 2.2 Sample Merge
+#### 2.2 Sample Merge
 
 To further conduct population-scale SV research, SDFA has developed a [sample-wide]() merging approach for population-level merging.
 
@@ -296,7 +296,7 @@ $
 
 Moreover, we set the mean positions as the merged SVs' coordinates by default. To better conduct comparison and expansion, we have added the '-avg-pos' option to meet the output of the average position 
 
-### 2.3 Functional Annotation
+#### 2.3 Functional Annotation
 
 To further locate susceptible SVs and explore their biological principles, functional annotation of SVs is needed. SDFA uses the indexed sliding window algorithm (as shown in the figure) and completes functional annotation by filling out SDFA-defined annotation resource configuration files. Meanwhile, SDFA has built-in various annotation resources, including the TAD database and SVFotate's integrated SV database, and also accepts external annotation resource inputs.
 
@@ -354,7 +354,7 @@ To further locate susceptible SVs and explore their biological principles, funct
 > opts=["concat"]
 > ```
 
-#### 2.3.2 Annotation Resource Requirements
+##### 2.3.2 Annotation Resource Requirements
 
 SDFA supports integrating external databases for SV annotation, provided that external data files adhere to the following basic format requirements:
 
@@ -365,7 +365,7 @@ Additionally, for SDFA to process interval annotation files and reference SV ann
 
 <img src="https://github.com/Overinterested/SDFA/blob/master/assets/image-20250422100710674.png?raw=true" alt="requirements" style="zoom: 50%;" />
 
-#### 2.3.3 Output Functions
+##### 2.3.3 Output Functions
 
 SDFA has built-in multiple output functions that can combine SDFA annotation output results:
 
@@ -373,7 +373,7 @@ SDFA has built-in multiple output functions that can combine SDFA annotation out
 - **Numerical calculations for fields**: Provides functions like `max`, `min`, and `mean` for numerical calculations.
 - **Other functions**: Provides commonly used functions like `unique`, `count`, etc.
 
-### 2.4 NAGF Method
+#### 2.4 NAGF Method
 
 Numerical Annotation of Gene Feature (NAGF) is a new annotation result proposed by SDFA for SVs. NAGF uses 8 bits to represent affected gene feature regions (such as exons, introns) and 5 bytes to represent the proportion of affected regions for each gene feature within a single SV in a gene. The 8 bits form the feature bits, and the 5 bytes form the coverage. Below is detailed information about NAGF:
 
@@ -393,7 +393,7 @@ The final result looks like this: GENE_NAME : Value : [xxxx,xxx,xx,xx,xxx,x]. Fo
 > -o /Users/wenjiepeng/Desktop/tmp/sdfa_test/sdf-toolkit/sdfa-nagf
 > ```
 
-### 2.5 SV-based GWAS
+#### 2.5 SV-based GWAS
 
 - SV-based GWAS studies have already emerged. Since PLINK has integrated many practical statistical testing methods, SDFA provides an SV-based GWAS workflow for further mining susceptible SVs.
 
