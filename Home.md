@@ -242,6 +242,92 @@ SVFilterManager svFilterManager = new SVFilterManager() {
 // When frequently using a set of filter rules, you need to update the existing filter count
 SVFilterManager newOne = svFilterManager.copy();
 ```
+#### 1.3 SDF Index
+
+To quick search the SVs overlapped with the input coordinates, SDFA built a `index` option. Here we take an existing file([population_1.sdf](https://github.com/Overinterested/SDFA/blob/master/test/resource/gwas/population_1.sdf)) as an example to show this function:
+
+``` java
+java -jar SDFA.jar index -f population_1.sdf --search chr1:1000-30000
+```
+
+The `-f` option specifies the input SDF file and the `search` specifies the input range.
+
+#### 1.4 Covert other file types to SDF format
+
+Since almost all callers store SVs into VCF file after calling SVs, so we underlines the conversion from the VCF file to the SDF file through all evaluations. Moreover, to meet the more input file types, we also maintain the API to allow users to convert their own files to SDF files. The conversion API can be seen in SDFConversion class file and the following example (TSV2SDF) is built for users as a reference.
+
+``` java
+package edu.sysu.pmglab.test;
+
+import edu.sysu.pmglab.container.ByteCode;
+import edu.sysu.pmglab.container.array.BaseArray;
+import edu.sysu.pmglab.gbc.genome.Chromosome;
+import edu.sysu.pmglab.sdfa.sv.*;
+import edu.sysu.pmglab.sdfa.toolkit.SDFConstruction;
+
+import java.io.IOException;
+
+/**
+ * @author Wenjie Peng
+ * @create 2025-04-24 17:56
+ * @description the columns of tsv file contain 5 columns: CHR, POS, END, LENGTH, TYPE
+ */
+public class TSV2SDF extends SDFConstruction {
+
+    @Override
+    public SDFConstruction.LineConversionStatus lineConversion(ByteCode line, UnifiedSV sv) {
+        if (line.startsWith(ByteCode.NUMBER_SIGN)) {
+            return LineConversionStatus.SKIP_STATUS;
+        }
+        BaseArray<ByteCode> items = line.split(ByteCode.TAB);
+        Chromosome chromosome = Chromosome.get(items.get(0));
+        if (chromosome == null||chromosome==Chromosome.unknown){
+            chromosome = Chromosome.add(items.get(0).toString());
+        }
+        int start = items.get(1).toInt();
+        int end = items.get(2).toInt();
+        int length = Math.abs(items.get(3).toInt());
+        SVTypeSign svTypeSign = SVTypeSign.getByName(items.get(4));
+        sv.setType(svTypeSign)
+                .setCoordinate(new SVCoordinate(start, end, chromosome))
+                .setLength(length)
+                .setGenotypes(new SVGenotypes(new SVGenotype[0]));
+        return LineConversionStatus.ACCEPT_RECORD;
+    }
+
+    public static void main(String[] args) throws IOException {
+        new TSV2SDF().setInputFile("xxxx/tmp.tsv")
+                .setOutputFile("xxx/tmp_1.sdf")
+                .submit();
+    }
+}
+```
+
+#### 1.5 SDF Read and Write
+
+Since the SDF format initially serves as a storage for SV data, we consider the raw SDF file is solid and can’t be modified. However, we offer the read and write APIs for users to manipulate the record. The specific APIs are as follows:
+
+``` java
+String sdfFile = "xxx.sdf";
+// 1. Reader
+SDFReader reader = new SDFReader(sdfFile);
+// then we can use `read()` to obtain a SV class
+Unified sv = reader.read();
+// the SV instance contains attributes of current SV
+sv.getPos();
+sv.getEnd();
+// ....
+
+// 2. Write
+String outputFile = "xx.sdf";
+SDFWriter writer = SDFWriter.of(outputFile, 0);
+UnifiedSV sv = new UnifiedSV();
+sv.setType(SVTypeSign.getByName("INS"))
+  .setCoordinate(new SVCoordinate(start, end, chromosome))
+  .setLength(length);
+writer.write()
+```
+
 
 ### 2. SDFA Toolkit
 
