@@ -1,5 +1,11 @@
 # SDFA Project Wiki
 
+⚠️ Important Notes
+
+We are excited to share that the upcoming large-scale structural variant analysis platform, **KGGSV**, scheduled for release on November 25, 2025, is currently being deployed in collaboration with BGI for cohort-level SV analyses. This collaboration allows us to test our KGGSV under real population data and refine its stability, performance, and overall user experience before opening the source to the public.
+
+Once the software reaches a stable state, we will publish the full KGGSV with its source code in a new repository. Until then, if you are working on large-cohort SV analysis and require early access for research or customized workflows, you are welcome to contact us at [overinterested.sysu@gmail.com](mailto:overinterested.sysu@gmail.com) to **request the latest KGGSV source and discuss potential collaboration**.
+
 > Contact Email: overinterested.sysu@gmail.com
 ## Overview
 - Introduction
