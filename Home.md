@@ -6,7 +6,6 @@ We are excited to share that the upcoming large-scale structural variant analysi
 
 Once the software reaches a stable state, we will publish the full KGGSV with its source code in a new repository. Until then, if you are working on large-cohort SV analysis and require early access for research or customized workflows, you are welcome to contact us at [overinterested.sysu@gmail.com](mailto:overinterested.sysu@gmail.com) to **request the latest KGGSV source and discuss potential collaboration**.
 
-> Contact Email: overinterested.sysu@gmail.com
 ## Overview
 - Introduction
 
